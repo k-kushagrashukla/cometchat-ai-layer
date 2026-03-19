@@ -11,16 +11,15 @@ router.post("/", async (req, res) => {
     const { messages } = req.body;
 
     const prompt = `
-You are an AI chat analyzer.
-
 Analyze this conversation:
 ${messages.join("\n")}
 
-Return JSON:
+Return ONLY valid JSON. No explanation.
+
 {
-  "summary": "",
-  "sentiment": "",
-  "suggested_replies": ["", "", ""]
+  "summary": "short summary",
+  "sentiment": "positive | negative | neutral",
+  "suggested_replies": ["reply1", "reply2", "reply3"]
 }
 `;
 
@@ -34,7 +33,18 @@ Return JSON:
 
     const text = response.choices[0].message.content;
 
-    res.json({ result: text });
+    // Extract JSON safely
+    const match = text.match(/\{[\s\S]*\}/);
+
+    let parsed;
+
+    try {
+      parsed = JSON.parse(match[0]);
+    } catch {
+      parsed = { error: "Parsing failed", raw: text };
+    }
+
+    res.json(parsed);
 
   } catch (error) {
     console.error(error);

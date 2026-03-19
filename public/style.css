@@ -26,5 +26,11 @@ button {
 
 #output {
   margin-top: 20px;
-  white-space: pre-wrap;
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+  width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
 }

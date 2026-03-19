@@ -15,5 +15,23 @@ async function analyzeChat() {
 
   const data = await res.json();
 
-  document.getElementById("output").innerText = data.result;
+  const outputDiv = document.getElementById("output");
+
+  if (!data.summary) {
+    outputDiv.innerText = "Error parsing AI response";
+    return;
+  }
+
+  outputDiv.innerHTML = `
+    <h3>Summary</h3>
+    <p>${data.summary}</p>
+
+    <h3>Sentiment</h3>
+    <p>${data.sentiment}</p>
+
+    <h3>Suggested Replies</h3>
+    <ul>
+      ${data.suggested_replies.map(r => `<li>${r}</li>`).join("")}
+    </ul>
+  `;
 }
