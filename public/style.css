@@ -1,0 +1,30 @@
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #0f172a;
+  color: white;
+}
+
+#chatBox {
+  width: 400px;
+  margin: auto;
+  padding: 20px;
+  background: #1e293b;
+  border-radius: 10px;
+}
+
+.msg {
+  margin: 10px 0;
+  text-align: left;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+#output {
+  margin-top: 20px;
+  white-space: pre-wrap;
+}
